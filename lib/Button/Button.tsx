@@ -2,7 +2,7 @@ import React from 'react';
 import clsx from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends React.ComponentProps<'button'> {
   /**
    * The color of the button.
    */
@@ -26,14 +26,16 @@ const variants = {
   large: 'px-4 py-2 text-base',
 } as const;
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ color = 'primary', size = 'medium', className, ...rest }, ref) => (
-    <button
-      ref={ref}
-      className={twMerge(clsx(variants.base, variants[color], variants[size], className))}
-      {...rest}
-    />
-  ),
+export const Button = ({
+  color = 'primary',
+  size = 'medium',
+  className,
+  ref,
+  ...rest
+}: ButtonProps) => (
+  <button
+    ref={ref}
+    className={twMerge(clsx(variants.base, variants[color], variants[size], className))}
+    {...rest}
+  />
 );
-
-Button.displayName = 'Button';

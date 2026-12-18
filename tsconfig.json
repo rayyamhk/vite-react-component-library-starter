@@ -13,6 +13,10 @@
     // The types defined in "vite/client" are included in global scope.
     "types": ["vite/client"],
 
+    // TypeScript 6 defaults "rootDir" to the directory of tsconfig.json instead of the common root of the input files.
+    // Pin it to "lib" so generated declaration files keep the same layout (e.g. dist/index.d.ts, not dist/lib/index.d.ts).
+    "rootDir": "./lib",
+
     // Do not emit compiled output files, vite will take care of the that.
     "noEmit": true,
 

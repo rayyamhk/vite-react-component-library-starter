@@ -15,7 +15,7 @@ export interface ButtonProps extends React.ComponentProps<'button'> {
 }
 
 const variants = {
-  base: 'text-white rounded-md transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500 disabled:opacity-50 disabled:pointer-event-none',
+  base: 'text-white rounded-md transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500 disabled:opacity-50 disabled:pointer-events-none',
   primary: 'bg-indigo-500 hover:bg-indigo-500/90',
   success: 'bg-green-500 hover:bg-green-500/90',
   info: 'bg-blue-500 hover:bg-blue-500/90',

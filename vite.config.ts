@@ -11,7 +11,14 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    dts({ exclude: ['lib/**/*.stories.*', 'lib/**/*.test.*', 'lib/test/**'] }), // Output .d.ts files, skipping stories and tests
+    // Output .d.mts (ESM) and .d.cts (CJS) type files, skipping stories and tests
+    dts({
+      outDirs: [
+        { dir: 'dist', moduleFormat: 'esm' },
+        { dir: 'dist', moduleFormat: 'cjs' },
+      ],
+      exclude: ['lib/**/*.stories.*', 'lib/**/*.test.*', 'lib/test/**'],
+    }),
   ],
   build: {
     target: 'esnext',
